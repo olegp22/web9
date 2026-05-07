@@ -1,0 +1,313 @@
+.loader {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background-color: $color-pine-tree;
+    z-index: 400;
+
+    opacity: 1;
+
+    animation: fon 17.5s ease forwards;
+
+    &::after{
+        content: "";
+        width: 200px;
+        position: absolute;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-color: $color-pine-tree;
+    } 
+
+    &::before {
+        content: "";
+        width: 200px;
+        position: absolute;
+        height: 100%;
+        top: 0;
+        right: 0;
+        background-color: $color-pine-tree;
+        z-index: 405;
+    } 
+
+    &__palka {
+
+        position: absolute;
+        width: 280px;
+        height: 2px;
+        left: 50%;
+        bottom: 80px;
+        transform: translate(-50%,-50%);
+        opacity: 1;
+        animation: fon 19s ease forwards;
+        &::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 2px;
+            z-index: 500;
+            bottom: 80px;
+            background-color: $color-charcoal;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
+    
+        &::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 2px;
+            z-index: 500;
+            bottom: 80px;
+            background-color: $color-white;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            clip-path: polygon(0% 0%, 0% 100%, 0% 100%, 0% 0%);
+            animation: load 19s ease forwards;
+        }
+    }
+
+    &__icon {
+        fill: white;
+         position: absolute;
+        width: 300px;
+        height: 200px;
+        transform: translate(-50%,-50%);
+        filter: blur(10px);
+        opacity: 0; 
+    }
+
+    &__icon--1 {
+        top: 10%;
+        left: 85%;
+        
+        animation: ic7 6.1s cubic-bezier(0.1, 0.2, 0.6, 1) forwards;
+    }
+
+    &__icon--2 {     
+        top: 50%;
+        left: 15%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1)forwards 0.3s;
+    }
+
+    &__icon--3 {     
+        top: 90%;
+        left: 30%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 1s;
+    }
+
+    &__icon--4 {     
+        top: 90%;
+        left: 75%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 1.5s;
+    }
+
+    &__icon--5 {     
+        top: 30%;
+        left: 15%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 2s;
+    }
+
+    &__icon--6 {     
+        top: 10%;
+        left: 65%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 3s;
+    }
+
+    &__icon--7 {     
+        top: 95%;
+        left: 58%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 3.4s;
+    }
+
+    &__icon--8 {     
+        top: 15%;
+        left: 45%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 4s;
+    }
+
+    &__icon--9 {     
+        top: 90%;
+        left: 25%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 4.8s;
+    }
+
+    &__icon--10 {     
+        top: 5%;
+        left: 50%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 5.2s;
+    }
+
+    &__icon--11 {     
+        top: 65%;
+        left: 90%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 5.5s;
+    }
+
+    &__icon--12 {     
+        top: 95%;
+        left: 70%;
+
+        animation: ic7 6s cubic-bezier(0.1, 0.2, 0.6, 1) forwards 5.8s;
+    }
+
+    &__icon--13 {     
+        top: 50%;
+        left: 50%;
+        filter: blur(15px);
+        width: 450px;
+        height: 460px;
+
+        animation: mainFinal 8s cubic-bezier(0.22, 1, 0.7, 1) forwards 10s;
+      
+    }
+} 
+
+@keyframes load {
+    0% {
+        opacity: 1;
+         clip-path: polygon(0% 0%, 0% 100%, 0% 100%, 0% 0%);
+    }
+
+    
+    95% {
+        opacity: 1;
+        clip-path: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%);
+    }
+
+    100% {
+        opacity: 0;
+        clip-path: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%);
+    }
+}
+
+@keyframes fon {
+    0% {
+        opacity: 1;
+        
+    }
+
+    
+    90% {
+        opacity: 1;
+        
+    }
+
+    100% {
+        opacity: 0;
+        
+    }
+}
+
+@keyframes ic7 {
+    0% {
+        width: 300px;
+        height: 200px;
+        transform: translate(-50%,-50%);
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    20% {
+        transform: translate(-50%,-50%);
+        opacity: 1;
+        filter: blur(0px);
+    }
+
+    90% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    95% {
+        top: 50%;
+        left: 50%;
+    }
+
+    100% {
+        width: 5px;
+        height: 3px;
+        opacity: 0;
+        filter: blur(10px);
+        transform: translate(-50%,-50%);
+        top: 50%;
+        left: 50%;
+    }
+}
+
+
+
+
+@keyframes mainFinal {
+
+    0% {
+        opacity: 0;
+        filter: blur(15px);
+
+        transform:
+            translate(-50%, -50%)
+            scale(4);
+    }
+
+    20% {
+        opacity: 1;
+        filter: blur(0);
+
+    }
+
+    30% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.22);
+    }
+
+    40% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.22);
+    }
+
+    
+    70% {
+        opacity: 0;
+    }
+
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        filter: blur(0);
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.22);
+    }
+}
+

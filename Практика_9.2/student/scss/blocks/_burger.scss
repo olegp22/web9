@@ -1,0 +1,49 @@
+.burger {
+  $root: &;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &__icon--open {
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background-color: #000;
+      left: 50%;
+      top: 50%;
+      transition: transform 0.3s ease-in-out; 
+    }
+
+    &::before { transform: translate(-50%, -4px); }
+    &::after { transform: translate(-50%, 4px); }
+  }
+
+  .header--open & {
+    #{$root}__icon--open {
+      &::before {
+        animation: top-cross 0.4s forwards ease-in-out;
+      }
+      &::after {
+        animation: bottom-cross 0.4s forwards ease-in-out;
+      }
+    }
+  }
+}
+
+@keyframes top-cross {
+  0% { transform: translate(-50%, -4px) rotate(0); }
+  50% { transform: translate(-50%, -50%) rotate(0); }
+  100% { transform: translate(-50%, -50%) rotate(45deg); } 
+}
+
+@keyframes bottom-cross {
+  0% { transform: translate(-50%, 4px) rotate(0); }
+  50% { transform: translate(-50%, -50%) rotate(0); } 
+  100% { transform: translate(-50%, -50%) rotate(-45deg); } 
+}

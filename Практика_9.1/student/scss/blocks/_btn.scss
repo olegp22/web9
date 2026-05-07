@@ -1,0 +1,97 @@
+.btn {
+  $root: &;
+
+  position: relative;
+  background-color: transparent;
+  border: 1px solid $color-black;
+  cursor: pointer;
+  width: 240px;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  justify-content: center;
+  z-index: 1; 
+  overflow: hidden; 
+  
+
+  &--look {
+    color: #000;
+    transition: color $transition-300;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%; 
+      width: 100%; 
+      height: 100%;
+      background-color: $color-black;
+      z-index: -1; 
+      
+
+      transform: translateX(-50%) scaleX(0);
+      transition: transform $transition-300;
+    }
+
+    
+
+    &:hover {
+      color: #fff;
+      &::before {
+       transform: translateX(-50%) scaleX(1);
+      }
+    }
+  }
+
+ 
+
+  &--plus {
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 130px;
+    gap: 20px;
+    font-size: 20px;
+    line-height: 24px;
+
+    #{$root}__icon {
+      height: 32px;
+      width: 32px;
+      transition: $transition-300;
+    }
+
+    &:hover,
+    &:focus-visible {
+      #{$root}__icon {
+        transform: scale(1.25) rotate(90deg);
+      }
+    }
+  }
+
+  &--icon {
+    border-radius: 50%;
+    border: none;
+    height: 48px;
+    width: 48px;
+    align-items: center;
+    background-color: $color-black-20;
+    transition: transform $transition-300;
+
+    &:hover,
+    &:focus-visible {
+      transform: scale(1.33);
+      background-color: $color-black;
+    }
+  }
+
+  &__text {
+    color: inherit;     
+    pointer-events: none;
+    
+
+  }
+}
